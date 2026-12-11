@@ -1,0 +1,16 @@
+{
+  "name": "মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা",
+  "short_name": "মাহনুর সেবা",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f8f0",
+  "theme_color": "#087a35",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

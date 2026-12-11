@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা - রিলস ভিডিও মেকার (v2)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Bengali', Arial, sans-serif; }
+  body { background: #ecfdf5; color: #1e293b; display: flex; flex-direction: column; align-items: center; padding: 14px; }
+  .container { max-width: 480px; width: 100%; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); padding: 18px; border: 1px solid #a7f3d0; }
+  h1 { font-size: 19px; color: #065f46; text-align: center; margin-bottom: 4px; }
+  .subtitle { font-size: 12.5px; color: #475569; text-align: center; margin-bottom: 14px; }
+  .canvas-wrap { display: flex; justify-content: center; margin-bottom: 14px; background: #0f172a; border-radius: 12px; padding: 8px; }
+  canvas { width: 240px; height: 426px; border-radius: 8px; background: #064e3b; }
+  .controls { display: flex; flex-direction: column; gap: 10px; }
+  .btn { padding: 13px 16px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+  .btn-record { background: #059669; color: #fff; }
+  .btn-record:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-play { background: #0284c7; color: #fff; }
+  .btn-download { background: #dc2626; color: #fff; text-decoration: none; display: none; }
+  .btn-slides { background: #d97706; color: #fff; }
+  .status { text-align: center; font-size: 13px; font-weight: bold; color: #065f46; background: #f0fdf4; padding: 8px; border-radius: 8px; border: 1px solid #bbf7d0; }
+  .video-preview-box { display: none; margin-top: 12px; text-align: center; background: #000; padding: 10px; border-radius: 10px; }
+  .video-preview-box video { width: 220px; border-radius: 8px; }
+  .note { font-size: 12px; color: #334155; margin-top: 12px; line-height: 1.5; background: #fffbeb; padding: 10px; border-radius: 8px; border: 1px solid #fde68a; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</h1>
+  <p class="subtitle">মোবাইল ও কম্পিউটার সাপোর্টেড রিলস ভিডিও মেকার (v2)</p>
+
+  <div class="canvas-wrap">
+    <canvas id="reelCanvas" width="540" height="960"></canvas>
+  </div>
+
+  <div class="controls">
+    <div class="status" id="statusText">নিচের সবুজ বাটনে চাপ দিয়ে ২০ সেকেন্ড অপেক্ষা করুন</div>
+    <button class="btn btn-record" id="recordBtn" onclick="startVideo(true)">⏺ ভিডিও তৈরি ও সেভ করুন (২০ সেকেন্ড)</button>
+    <button class="btn btn-play" id="previewBtn" onclick="startVideo(false)">▶ শুধু প্রিভিউ দেখুন</button>
+    <button class="btn btn-download" id="downloadBtn" onclick="triggerDownload()">⬇ ভিডিও ফাইল ডাউনলোড করুন</button>
+    <button class="btn btn-slides" onclick="downloadAllSlides()">🖼 ৪টি রিলস ছবি (JPG) একসাথে ডাউনলোড করুন</button>
+  </div>
+
+  <div class="video-preview-box" id="videoBox">
+    <p style="color:#fff; font-size:12px; margin-bottom:6px;">তৈরি হওয়া ভিডিও (চাপ দিয়ে ধরে সেভ করতে পারেন):</p>
+    <video id="outputVideo" controls playsinline></video>
+  </div>
+
+  <div class="note">
+    <strong>জরুরি পরামর্শ (মোবাইল ব্যবহারকারীদের জন্য):</strong><br>
+    ১. ফাইলটি সরাসরি চ্যাট অ্যাপের ভেতর ওপেন না করে <strong>Google Chrome</strong> ব্রাউজারে ওপেন করুন।<br>
+    ২. যদি আপনার ফোনে সরাসরি ভিডিও ফাইল সেভ হতে সমস্যা হয়, তবে কমলা রঙের <strong>"৪টি রিলস ছবি (JPG) ডাউনলোড করুন"</strong> বাটনে চাপ দিন—৪টি হাই-কোয়ালিটি ছবি গ্যালারিতে সেভ হয়ে যাবে, যা CapCut বা ফেসবুক রিলসে জুড়ে দিলেই ভিডিও হয়ে যাবে!
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('reelCanvas');
+const ctx = canvas.getContext('2d');
+const statusText = document.getElementById('statusText');
+const downloadBtn = document.getElementById('downloadBtn');
+const recordBtn = document.getElementById('recordBtn');
+const previewBtn = document.getElementById('previewBtn');
+const videoBox = document.getElementById('videoBox');
+const outputVideo = document.getElementById('outputVideo');
+
+let recordedBlob = null;
+let recordedExt = 'webm';
+
+const slides = [
+  {
+    badge: "বিশ্বাস, আন্তরিকতা ও সঠিক সেবার প্রত্যয়ে...",
+    title: "মাহনুর ডিজিটাল
+সার্ভে ও ভূমি সেবা",
+    tagline: "“সকল সেবা হাতের মুঠোয়”",
+    points: [
+      "✔ আপনার কাজ আমাদের দায়িত্ব",
+      "✔ আধুনিক প্রযুক্তি ও নির্ভুল পরিমাপ",
+      "✔ নাজিরগঞ্জ, সুজানগর, পাবনা"
+    ],
+    bg1: "#064e3b", bg2: "#047857", accent: "#facc15"
+  },
+  {
+    badge: "আধুনিক যন্ত্রপাতিতে নির্ভুল জরিপ",
+    title: "ডিজিটাল সার্ভে সেবা",
+    tagline: "টোটাল স্টেশন ও GPS / RTK সার্ভে",
+    points: [
+      "✔ জমি পরিমাপ ও সীমানা নির্ধারণ",
+      "✔ মৌজা ম্যাপ ও দাগ অনুযায়ী শনাক্তকরণ",
+      "✔ জমির নকশা ও অংশ বণ্টনের হিসাব",
+      "✔ শুক্রবার ও শনিবার সরাসরি মাঠ জরিপ"
+    ],
+    bg1: "#1e3a8a", bg2: "#1d4ed8", accent: "#38bdf8"
+  },
+  {
+    badge: "ঘরে বসেই নিন কাঙ্ক্ষিত সেবা",
+    title: "ডিজিটাল ভূমি ও অনলাইন সেবা",
+    tagline: "CS, SA, RS, BS খতিয়ান ও নামজারি",
+    points: [
+      "✔ পুরাতন দলিল ও মৌজা ম্যাপ অনুসন্ধান",
+      "✔ অনলাইন খাজনা ও নামজারি আবেদন",
+      "✔ চাকরি, ভর্তি, NID ও জন্ম নিবন্ধন কাজ",
+      "✔ ৬ মাস ও ১ বছর মেয়াদী সার্ভে প্রশিক্ষণ"
+    ],
+    bg1: "#065f46", bg2: "#0d9488", accent: "#fde047"
+  },
+  {
+    badge: "আজই যোগাযোগ করুন",
+    title: "সার্ভেয়ার সোহেল শিকদার",
+    tagline: "সিনিয়র প্রশিক্ষক, ঢাকা হলি সার্ভে ট্রেনিং সেন্টার
+রেজিস্ট্রেশন নং: ১৬০৭১৯",
+    points: [
+      "📞 ০১৯১৮-৬০৪০১ | ০১৬১১-৭৩৪৩২৮",
+      "📍 সাকলায়েন শপিং কমপ্লেক্স",
+      "📍 নাজিরগঞ্জ, সুজানগর, পাবনা",
+      "★ বিশ্বস্ত সেবায়, আপনার পাশে সবসময় ★"
+    ],
+    bg1: "#7f1d1d", bg2: "#b91c1c", accent: "#fef08a"
+  }
+];
+
+function drawBox(x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  if (ctx.roundRect) {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.rect(x, y, w, h);
+  }
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+}
+
+function drawFrame(elapsed) {
+  const totalDuration = 20000;
+  const clamped = Math.min(elapsed, totalDuration - 1);
+  const slideIndex = Math.floor(clamped / 5000);
+  const slideProgress = (clamped % 5000) / 5000;
+  const s = slides[slideIndex];
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 960);
+  grad.addColorStop(0, s.bg1);
+  grad.addColorStop(1, s.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 540, 960);
+
+  // Subtle Grid
+  ctx.strokeStyle = "rgba(255,255,255,0.08)";
+  ctx.lineWidth = 1.5;
+  const offset = (elapsed * 0.025) % 60;
+  for (let x = -60; x < 600; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x + offset, 0); ctx.lineTo(x + offset, 960); ctx.stroke();
+  }
+  for (let y = -60; y < 1020; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y + offset); ctx.lineTo(540, y + offset); ctx.stroke();
+  }
+
+  // Top Badge
+  drawBox(30, 40, 480, 48, 24, "rgba(0,0,0,0.35)", s.accent);
+  ctx.fillStyle = s.accent;
+  ctx.font = "bold 19px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(s.badge, 270, 71);
+
+  // Title
+  const zoom = 0.93 + Math.min(slideProgress * 4, 1) * 0.07;
+  ctx.save();
+  ctx.translate(270, 185);
+  ctx.scale(zoom, zoom);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 40px sans-serif";
+  const titleLines = s.title.split("
+");
+  titleLines.forEach((line, idx) => {
+    ctx.fillText(line, 0, idx * 52);
+  });
+  ctx.restore();
+
+  // Tagline
+  const tagY = titleLines.length > 1 ? 285 : 245;
+  drawBox(40, tagY, 460, 72, 16, "#dc2626", "#ffffff");
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 20px sans-serif";
+  const tagLines = s.tagline.split("
+");
+  tagLines.forEach((line, idx) => {
+    ctx.fillText(line, 270, tagY + (tagLines.length > 1 ? 30 + idx * 26 : 43));
+  });
+
+  // Card
+  const cardY = tagY + 95;
+  drawBox(34, cardY, 472, 400, 18, "rgba(255,255,255,0.96)", s.accent);
+  ctx.textAlign = "left";
+  s.points.forEach((pt, idx) => {
+    const itemProg = Math.max(0, Math.min(1, (slideProgress * 5 - idx * 0.5)));
+    if (itemProg > 0) {
+      ctx.save();
+      ctx.globalAlpha = itemProg;
+      const sx = (1 - itemProg) * 30;
+      ctx.fillStyle = "#064e3b";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(pt, 58 + sx, cardY + 72 + idx * 84);
+      if (idx < s.points.length - 1) {
+        ctx.strokeStyle = "#d1fae5";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(58, cardY + 102 + idx * 84);
+        ctx.lineTo(482, cardY + 102 + idx * 84);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  });
+
+  // Footer
+  drawBox(30, 845, 480, 62, 14, "#facc15", null);
+  ctx.fillStyle = "#064e3b";
+  ctx.textAlign = "center";
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText("মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা | ০১৯১৮-৬০৪০১", 270, 883);
+
+  // Progress bar
+  ctx.fillStyle = "rgba(255,255,255,0.3)";
+  ctx.fillRect(0, 948, 540, 12);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(0, 948, (elapsed / totalDuration) * 540, 12);
+}
+
+function getSupportedMime() {
+  const types = [
+    { mime: 'video/mp4', ext: 'mp4' },
+    { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+    { mime: 'video/webm', ext: 'webm' }
+  ];
+  if (typeof MediaRecorder === 'undefined') return null;
+  for (const t of types) {
+    if (MediaRecorder.isTypeSupported(t.mime)) return t;
+  }
+  return null;
+}
+
+let timerId = null;
+function startVideo(record) {
+  if (timerId) clearInterval(timerId);
+  downloadBtn.style.display = "none";
+  videoBox.style.display = "none";
+  recordBtn.disabled = true;
+  previewBtn.disabled = true;
+
+  let recorder = null;
+  let chunks = [];
+
+  if (record) {
+    const supported = getSupportedMime();
+    if (!supported) {
+      statusText.textContent = "এই ব্রাউজারে সরাসরি ভিডিও রেকর্ডিং সাপোর্ট করছে না। Google Chrome ব্যবহার করুন অথবা নিচের কমলা বাটনে চাপ দিয়ে ৪টি রিলস ছবি ডাউনলোড করুন।";
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      return;
+    }
+    recordedExt = supported.ext;
+    try {
+      const stream = canvas.captureStream(25);
+      recorder = new MediaRecorder(stream, { mimeType: supported.mime });
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        recordedBlob = new Blob(chunks, { type: supported.mime });
+        const url = URL.createObjectURL(recordedBlob);
+        outputVideo.src = url;
+        videoBox.style.display = "block";
+        downloadBtn.style.display = "flex";
+        statusText.textContent = "✅ ভিডিও তৈরি সম্পন্ন! নিচের লাল বাটনে চাপ দিয়ে সেভ করুন।";
+        recordBtn.disabled = false;
+        previewBtn.disabled = false;
+      };
+      recorder.start(200);
+    } catch (e) {
+      statusText.textContent = "ত্রুটি: সরাসরি ভিডিও তৈরি করা যায়নি। নিচের কমলা বাটন থেকে ৪টি রিলস ছবি ডাউনলোড করুন।";
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      return;
+    }
+  }
+
+  const startTime = Date.now();
+  const duration = 20000;
+
+  timerId = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    drawFrame(elapsed);
+    const left = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+    statusText.textContent = record
+      ? `⏺ ভিডিও তৈরি হচ্ছে... আর ${left} সেকেন্ড অপেক্ষা করুন (স্ক্রিন বন্ধ করবেন না)`
+      : `▶ প্রিভিউ চলছে... (${left} সেকেন্ড বাকি)`;
+
+    if (elapsed >= duration) {
+      clearInterval(timerId);
+      if (recorder && recorder.state !== "inactive") {
+        recorder.stop();
+      } else {
+        statusText.textContent = "প্রিভিউ শেষ! ভিডিও সেভ করতে সবুজ বাটনে চাপ দিন।";
+        recordBtn.disabled = false;
+        previewBtn.disabled = false;
+      }
+    }
+  }, 40);
+}
+
+function triggerDownload() {
+  if (!recordedBlob) return;
+  const url = URL.createObjectURL(recordedBlob);
+  const a = document.createElement('a');
+  a.style.display = 'none';
+  a.href = url;
+  a.download = `mahnoor_digital_survey_reels.${recordedExt}`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); }, 500);
+}
+
+function downloadAllSlides() {
+  const times = [2500, 7500, 12500, 17500];
+  times.forEach((t, index) => {
+    setTimeout(() => {
+      drawFrame(t);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `mahnoor_reels_slide_${index + 1}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (index === 3) {
+        statusText.textContent = "✅ ৪টি রিলস স্লাইড ছবি (JPG) ডাউনলোড হয়েছে!";
+      }
+    }, index * 600);
+  });
+}
+
+drawFrame(2500);
+</script>
+</body>
+</html>
