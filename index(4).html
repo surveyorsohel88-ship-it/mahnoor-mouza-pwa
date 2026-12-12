@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087a35">
+<meta name="description" content="মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা">
+<title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f8f0;color:#1f2937;font-family:'Hind Siliguri',sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#065f29,#087a35);color:white;text-align:center;padding:28px 14px 36px;border-radius:0 0 22px 22px}
+h1{font-size:26px;margin:8px 0}.badge{display:inline-block;background:#ffc107;color:#111;padding:5px 13px;border-radius:30px;font-weight:700}
+.btn{display:inline-block;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;margin:5px}
+.call{background:white;color:#087a35}.share{background:#ffffff24;color:white;border:1px solid white}
+.wrap{max-width:900px;margin:-18px auto 25px;padding:0 14px}.card{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0000000b}
+h2{font-size:19px;color:#087a35;border-bottom:2px solid #e8f5e9;padding-bottom:7px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:4px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.full{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:14px}
+.checks input{width:auto}.submit{width:100%;padding:12px;background:#087a35;color:white;border:0;border-radius:9px;font:700 16px inherit;margin-top:12px}
+li{padding:5px 0}footer{text-align:center;color:#64748b;padding:16px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">⚡ সারা বাংলাদেশের মৌজা ম্যাপ ও খতিয়ান অনুসন্ধান সেবা — মাত্র ৫ মিনিটে!</div>
+<h1>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</h1>
+<p>সকল সেবা হাতের মুঠোয় — আপনার কাজ আমাদের দায়িত্ব</p>
+<a class="btn call" href="tel:01704078672">☎ কল করুন: ০১৭০৪০৭৮৬৭২</a>
+<a class="btn share" href="#" onclick="shareSite();return false">🔗 পোস্ট / শেয়ার</a>
+</header>
+<main class="wrap">
+<section class="card">
+<h2>🔍 আমাদের সেবা</h2>
+<p>CS, SA, RS, BRS খতিয়ান অনুসন্ধান, মৌজা ম্যাপ, দাগ অনুযায়ী জমি শনাক্তকরণ, দলিল তল্লাশি ও নকল উত্তোলনে সহযোগিতা, ডিজিটাল সার্ভে ও সীমানা নির্ধারণ।</p>
+</section>
+<section class="card">
+<h2>📲 সেবা নেওয়ার অনুরোধ পাঠান</h2>
+<div class="grid">
+<div><label for="name">আপনার নাম *</label><input id="name" required placeholder="আপনার নাম"></div>
+<div><label for="phone">মোবাইল নম্বর *</label><input id="phone" required placeholder="01XXXXXXXXX"></div>
+<div><label for="district">জেলা *</label><input id="district" required placeholder="জেলার নাম"></div>
+<div><label for="upazila">উপজেলা / থানা *</label><input id="upazila" required placeholder="উপজেলার নাম"></div>
+<div><label for="mouza">মৌজার নাম ও জে.এল. নং *</label><input id="mouza" required placeholder="মৌজার নাম"></div>
+<div><label for="search">যার নামে অনুসন্ধান *</label><input id="search" required placeholder="নাম লিখুন"></div>
+<div class="full"><label>প্রয়োজনীয় সেবা *</label><div class="checks">
+<label><input type="checkbox" name="service" value="খতিয়ান অনুসন্ধান"> খতিয়ান অনুসন্ধান</label>
+<label><input type="checkbox" name="service" value="মৌজা ম্যাপ"> মৌজা ম্যাপ</label>
+<label><input type="checkbox" name="service" value="দলিল তল্লাশি"> দলিল তল্লাশি</label>
+<label><input type="checkbox" name="service" value="ডিজিটাল সার্ভে"> ডিজিটাল সার্ভে</label>
+<label><input type="checkbox" name="service" value="জমির পরিমাপ"> জমির পরিমাপ</label>
+</div></div>
+<div class="full"><label for="details">অতিরিক্ত তথ্য (ঐচ্ছিক)</label><textarea id="details" rows="3" placeholder="দাগ / খতিয়ান / দলিল নম্বর ইত্যাদি"></textarea></div>
+</div>
+<button class="submit" onclick="sendWA()">WhatsApp-এ অনুরোধ পাঠান</button>
+</section>
+<section class="card">
+<h2>👨‍💼 সার্ভেয়ার ও অফিসের তথ্য</h2>
+<p><strong>সার্ভেয়ার আকতার হোসেন সিকদার</strong><br>মোবাইল: <a href="tel:01704078672">০১৭০৪০৭৮৬৭২</a></p>
+<p><strong>সার্ভেয়ার সোহেল শিকদার</strong><br>রেজিস্ট্রেশন নং: ১৬০৭১৯<br>মোবাইল: <a href="tel:01911860401">০১৯১১৮৬০৪০১</a></p>
+<p><strong>পরিচালক: মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</strong></p>
+<p><strong>অফিসের ঠিকানা:</strong> সাকলায়েন শপিং কমপ্লেক্স, নাজিরগঞ্জ, সুজানগর, পাবনা।</p>
+<p><strong>অফিস ফোন:</strong> <a href="tel:01611734328">০১৬১১৭৩৪৩২৮</a></p>
+</section>
+<section class="card">
+<h2>📐 ডিজিটাল সার্ভে ও ভূমি সেবা</h2>
+<ul>
+<li>টোটাল স্টেশন ও GPS/RTK সার্ভে</li>
+<li>জমির সীমানা নির্ধারণ ও পরিমাপ</li>
+<li>মৌজা ম্যাপ ও দাগ অনুযায়ী জমি শনাক্তকরণ</li>
+<li>CS, SA, RS, BRS খতিয়ান ও দলিল তল্লাশি</li>
+</ul>
+<p><strong>জরিপের সময়সূচি:</strong> শুক্রবার ও শনিবার মাঠ জরিপের নির্ধারিত দিন (অন্যান্য দিনে আলোচনা সাপেক্ষে)।</p>
+</section>
+</main>
+<footer>© মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</footer>
+<script>
+function sendWA(){
+ const val=id=>document.getElementById(id).value.trim();
+ const services=[...document.querySelectorAll('input[name="service"]:checked')].map(x=>x.value);
+ if(!val('name')||!val('phone')||!val('district')||!val('upazila')||!val('mouza')||!val('search')||!services.length){alert('সব প্রয়োজনীয় তথ্য পূরণ করুন এবং অন্তত একটি সেবা নির্বাচন করুন।');return;}
+ const msg=`মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা - অনুরোধ\nনাম: ${val('name')}\nমোবাইল: ${val('phone')}\nজেলা: ${val('district')}\nউপজেলা: ${val('upazila')}\nমৌজা: ${val('mouza')}\nঅনুসন্ধানের নাম: ${val('search')}\nসেবা: ${services.join(', ')}\nঅতিরিক্ত তথ্য: ${val('details')||'নেই'}`;
+ window.open('https://wa.me/8801911860401?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+async function shareSite(){
+ const data={title:document.title,text:'মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা',url:location.href};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else{try{await navigator.clipboard.writeText(location.href);alert('লিংক কপি হয়েছে')}catch(e){prompt('লিংক কপি করুন',location.href)}}
+}
+</script>
+</body>
+</html>
