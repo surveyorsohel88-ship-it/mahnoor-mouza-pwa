@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075e35">
+  <meta name="description" content="মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা — খতিয়ান, মৌজা ম্যাপ, দলিল তল্লাশি, ডিজিটাল জমি পরিমাপ ও ভূমি সেবা।">
+  <title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#075e35;--green2:#087f45;--mint:#eaf8ef;--gold:#f5b82e;--ink:#172b22;--muted:#64756b;--line:#dce9df;--white:#fff;--shadow:0 12px 34px rgba(5,94,53,.09)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Hind Siliguri',sans-serif;background:#f5faf6;color:var(--ink);line-height:1.65}
+    a{color:inherit}
+    .topbar{background:#043d24;color:#e7f7ec;text-align:center;padding:8px 12px;font-size:13px}
+    header{position:relative;overflow:hidden;background:linear-gradient(135deg,#064a2b 0%,#087f45 65%,#12a05b 100%);color:#fff;padding:42px 18px 66px;text-align:center}
+    header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+    header:before{width:300px;height:300px;top:-150px;left:-70px}header:after{width:240px;height:240px;bottom:-150px;right:-35px}
+    .hero{position:relative;z-index:1;max-width:980px;margin:auto}
+    .brand-mark{width:68px;height:68px;margin:0 auto 12px;border:2px solid rgba(255,255,255,.6);border-radius:20px;display:grid;place-items:center;font-size:34px;background:rgba(255,255,255,.12)}
+    .eyebrow{display:inline-block;background:var(--gold);color:#342600;border-radius:99px;padding:5px 14px;font-weight:700;font-size:13px;margin-bottom:12px}
+    h1{font-size:clamp(26px,5vw,42px);line-height:1.25;font-weight:700;margin-bottom:10px}
+    .hero p{font-size:clamp(15px,2vw,18px);color:#e7f7ec;max-width:680px;margin:0 auto}
+    .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .btn{border:0;border-radius:11px;padding:11px 18px;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .18s,filter .18s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+    .btn-light{background:#fff;color:var(--green)}.btn-outline{background:transparent;border:1px solid #bde8cd;color:#fff}.btn-gold{background:var(--gold);color:#302400}.btn-green{background:var(--green);color:#fff}
+    .wrap{max-width:1050px;margin:-28px auto 40px;padding:0 16px;position:relative;z-index:2}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+    .trust{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+    .trust .symbol{font-size:25px}.trust strong{display:block;color:var(--green);font-size:16px}.trust span{font-size:13px;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+    .feature{border-radius:17px;padding:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+    .feature.gold{background:#fffaf0;border-color:#f4d58a}.feature.blue{background:#f1f7ff;border-color:#c8dcfb}
+    .tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;background:#e2f5e8;color:var(--green);margin-bottom:8px}
+    .feature h2{font-size:20px;margin-bottom:6px}.feature p{font-size:14px;color:#4d6256}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);margin-bottom:18px;box-shadow:var(--shadow)}
+    .section-title{font-size:22px;color:var(--green);font-weight:700;margin-bottom:5px}
+    .section-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+    input,select,textarea{width:100%;border:1px solid #cbd9cf;background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(8,127,69,.1)}
+    .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .check-item{display:flex;align-items:center;gap:8px;background:#f6fbf7;border:1px solid var(--line);padding:9px 11px;border-radius:10px;font-size:14px;cursor:pointer}
+    .check-item input{width:17px;height:17px;accent-color:var(--green);flex-shrink:0}
+    .submit{width:100%;margin-top:16px;padding:14px;font-size:17px}
+    .hint{font-size:12px;color:var(--muted);margin-top:7px}
+    .service-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .service-list li{list-style:none;background:#f6fbf7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+    .service-list li:before{content:"✓";font-weight:700;color:var(--green);margin-right:8px}
+    .staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .staff{padding:16px;border:1px solid var(--line);border-radius:13px;background:#f8fcf9}
+    .staff h3{font-size:18px;color:var(--green)}.staff p{font-size:14px;color:var(--muted)}
+    .staff a{display:inline-block;margin-top:8px;color:var(--green);font-weight:700;text-decoration:none}
+    .address{background:#eaf8ef;border-radius:12px;padding:14px;margin-top:14px;font-size:14px}
+    footer{background:#043d24;color:#d9eee1;text-align:center;padding:22px 15px;font-size:13px}
+    footer a{color:#fff;text-decoration:none}
+    .notice{font-size:12px;color:var(--muted);margin-top:12px}
+    @media(max-width:700px){.grid2,.trust-row{grid-template-columns:1fr}.trust-row{grid-template-columns:repeat(3,1fr)}.trust{padding:10px 5px}.trust span{font-size:11px}.staff-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.form-grid,.service-list{grid-template-columns:1fr}.field.full{grid-column:auto}.check-grid{grid-template-columns:1fr}.wrap{padding:0 12px}.card{padding:16px}.btn{font-size:14px;padding:10px 13px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">📍 সাকলায়েন শপিং কমপ্লেক্স, নাজিরগঞ্জ, সুজানগর, পাবনা</div>
+  <header>
+    <div class="hero">
+      <div class="brand-mark" aria-hidden="true">🧭</div>
+      <div class="eyebrow">⚡ ডিজিটাল ভূমি ও সার্ভে সেবা</div>
+      <h1>মাহনুর ডিজিটাল সার্ভে<br>ও ভূমি সেবা</h1>
+      <p>খতিয়ান, মৌজা ম্যাপ, দলিল তল্লাশি এবং ডিজিটাল জমি পরিমাপের জন্য যোগাযোগ করুন। আপনার প্রয়োজনীয় তথ্য সহজে জমা দিন।</p>
+      <div class="actions">
+        <a class="btn btn-light" href="tel:01911860401">☎ সার্ভেয়ার সোহেলকে কল</a>
+        <a class="btn btn-outline" href="tel:01704078672">☎ সার্ভেয়ার আকতারকে কল</a>
+        <button class="btn btn-gold" id="shareBtn" type="button">🔗 শেয়ার করুন</button>
+        <button class="btn btn-light" id="installBtn" type="button" hidden>📲 অ্যাপ ইনস্টল</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="trust-row">
+      <div class="trust"><div class="symbol">🗺️</div><strong>খতিয়ান ও মৌজা ম্যাপ</strong><span>তথ্য/নথি সংগ্রহে সহায়তা</span></div>
+      <div class="trust"><div class="symbol">📐</div><strong>ডিজিটাল পরিমাপ</strong><span>Total Station / GPS</span></div>
+      <div class="trust"><div class="symbol">📲</div><strong>সহজ আবেদন</strong><span>WhatsApp-এ তথ্য পাঠান</span></div>
+    </div>
+
+    <div class="grid2">
+      <section class="feature gold">
+        <span class="tag">🔍 জমি তল্লাশি</span>
+        <h2>পূর্বপুরুষের নামে জমি খোঁজার সহায়তা</h2>
+        <p>পূর্বপুরুষ, মালিক বা সংশ্লিষ্ট ব্যক্তির নাম এবং মৌজার তথ্য দিয়ে খতিয়ান/রেকর্ড তল্লাশির অনুরোধ করতে পারেন। ফলাফল নির্ভর করবে প্রাপ্ত রেকর্ড ও তথ্যের ওপর।</p>
+      </section>
+      <section class="feature blue">
+        <span class="tag">📜 দলিল অনুসন্ধান</span>
+        <h2>দলিল তল্লাশি ও নকল সংগ্রহে সহায়তা</h2>
+        <p>দাতা/গ্রহীতার নাম, মৌজা ও জানা অন্যান্য তথ্য দিয়ে দলিল অনুসন্ধানের অনুরোধ পাঠাতে পারেন। প্রযোজ্য সরকারি নিয়ম ও ফি অনুসরণ করা হবে।</p>
+      </section>
+    </div>
+
+    <section class="card" id="request">
+      <h2 class="section-title">📋 সেবা অনুরোধ ফর্ম</h2>
+      <p class="section-sub">তারকা (*) চিহ্নিত ঘরগুলো পূরণ করুন। ফর্ম জমা দিলে WhatsApp-এ আপনার আবেদন তৈরি হবে।</p>
+      <form id="serviceForm">
+        <div class="form-grid">
+          <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" name="custName" placeholder="পূর্ণ নাম" autocomplete="name" required></div>
+          <div class="field"><label for="custPhone">মোবাইল নম্বর *</label><input id="custPhone" name="custPhone" type="tel" inputmode="tel" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" title="বাংলাদেশের ১১ সংখ্যার মোবাইল নম্বর দিন" required></div>
+          <div class="field"><label for="division">বিভাগ *</label><select id="division" required><option value="">বিভাগ নির্বাচন করুন</option></select></div>
+          <div class="field"><label for="district">জেলা *</label><select id="district" required disabled><option value="">আগে বিভাগ নির্বাচন করুন</option></select></div>
+          <div class="field"><label for="upazila">উপজেলা / থানা *</label><input id="upazila" placeholder="উপজেলার নাম" required></div>
+          <div class="field"><label for="mouza">মৌজার নাম ও জে.এল. নম্বর *</label><input id="mouza" placeholder="মৌজার নাম / JL নম্বর" required></div>
+          <div class="field full"><label for="searchName">যার নামে তল্লাশি করবেন (মালিক/পূর্বপুরুষ/দাতা/গ্রহীতা) *</label><input id="searchName" placeholder="নাম লিখুন" required></div>
+          <div class="field full">
+            <label>প্রয়োজনীয় সেবা নির্বাচন করুন (অন্তত একটি) *</label>
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" name="srv" value="পূর্বপুরুষের নামে জমি তল্লাশি">পূর্বপুরুষের নামে জমি তল্লাশি</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="দলিল তল্লাশি">দলিল তল্লাশি</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="দলিলের নকল সংগ্রহে সহায়তা">দলিলের নকল সংগ্রহে সহায়তা</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="মৌজা ম্যাপ">মৌজা ম্যাপ</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="CS খতিয়ান">CS খতিয়ান</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="SA খতিয়ান">SA খতিয়ান</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="RS খতিয়ান">RS খতিয়ান</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="BRS/BS খতিয়ান">BRS/BS খতিয়ান</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="ডিজিটাল জমি পরিমাপ">ডিজিটাল জমি পরিমাপ</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="সীমানা নির্ধারণ/বাটোয়ারা নকশা">সীমানা নির্ধারণ / বাটোয়ারা নকশা</label>
+              <label class="check-item"><input type="checkbox" name="srv" value="নামজারি/ভূমি কর সহায়তা">নামজারি / ভূমি কর সহায়তা</label>
+            </div>
+          </div>
+          <div class="field full"><label for="details">খতিয়ান / দাগ / দলিল নম্বর (জানা থাকলে)</label><input id="details" placeholder="জানা না থাকলে খালি রাখুন"></div>
+          <div class="field full"><label for="notes">অতিরিক্ত বিবরণ</label><textarea id="notes" rows="3" placeholder="আপনার প্রয়োজন বা প্রশ্ন লিখুন"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-green submit">📤 WhatsApp-এ আবেদন পাঠান</button>
+        <p class="hint">আপনার ডিভাইসে WhatsApp বা WhatsApp Web খুলবে। পাঠানোর আগে আবেদনটি যাচাই করতে পারবেন।</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🧰 আমাদের সেবাসমূহ</h2>
+      <p class="section-sub">সেবা প্রাপ্যতা, নথি ও সময় সংশ্লিষ্ট কর্তৃপক্ষ/রেকর্ডের ওপর নির্ভরশীল।</p>
+      <ul class="service-list">
+        <li>CS, SA, RS ও BRS/BS খতিয়ান অনুসন্ধান ও সংগ্রহে সহায়তা</li>
+        <li>মৌজা ম্যাপ / সিট নম্বর অনুযায়ী ম্যাপ সংগ্রহে সহায়তা</li>
+        <li>Total Station ও GPS-এর মাধ্যমে ডিজিটাল জমি পরিমাপ</li>
+        <li>জমির সীমানা নির্ধারণ ও বাটোয়ারা নকশা</li>
+        <li>নামজারি (Mutation) প্রক্রিয়া ও ভূমি উন্নয়ন কর বিষয়ে সহায়তা</li>
+        <li>দলিল তল্লাশি এবং নকল সংগ্রহের প্রক্রিয়ায় সহায়তা</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">👷 আমাদের সার্ভেয়ার ও যোগাযোগ</h2>
+      <p class="section-sub">যোগাযোগের জন্য নিচের নম্বরগুলো ব্যবহার করুন।</p>
+      <div class="staff-grid">
+        <div class="staff">
+          <h3>সার্ভেয়ার আকতার হোসেন শিকদার</h3>
+          <p>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</p>
+          <a href="tel:01704078672">☎ ০১৭০৪০৭৮৬৭২</a>
+        </div>
+        <div class="staff">
+          <h3>সার্ভেয়ার সোহেল শিকদার</h3>
+          <p>রেজিস্ট্রেশন নং: ১৬০৭১৯</p>
+          <a href="tel:01911860401">☎ ০১৯১১৮৬০৪০১</a>
+        </div>
+      </div>
+      <div class="address"><strong>🏢 অফিসের ঠিকানা:</strong> সাকলায়েন শপিং কমপ্লেক্স, নাজিরগঞ্জ, সুজানগর, পাবনা।<br><strong>☎ অফিস যোগাযোগ:</strong> <a href="tel:01611734328">০১৬১১৭৩৪৩২৮</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</p>
+    <p>তথ্য ও সেবা সহায়তার জন্য যোগাযোগ করুন: <a href="tel:01911860401">০১৯১১৮৬০৪০১</a></p>
+  </footer>
+
+<script>
+const districtsByDivision = {
+  "ঢাকা বিভাগ":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সিগঞ্জ","মানিকগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
+  "রাজশাহী বিভাগ":["রাজশাহী","পাবনা","সিরাজগঞ্জ","বগুড়া","জয়পুরহাট","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ"],
+  "চট্টগ্রাম বিভাগ":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া","চাঁদপুর","নোয়াখালী","ফেনী","লক্ষ্মীপুর","রাঙ্গামাটি","খাগড়াছড়ি","বান্দরবান"],
+  "খুলনা বিভাগ":["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","ঝিনাইদহ","মাগুরা","নড়াইল","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর"],
+  "বরিশাল বিভাগ":["বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি"],
+  "সিলেট বিভাগ":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],
+  "রংপুর বিভাগ":["রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"],
+  "ময়মনসিংহ বিভাগ":["ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোণা"]
+};
+const divisionSelect=document.getElementById("division");
+const districtSelect=document.getElementById("district");
+Object.keys(districtsByDivision).forEach(division=>{
+  const option=document.createElement("option");option.value=division;option.textContent=division;divisionSelect.appendChild(option);
+});
+divisionSelect.addEventListener("change",()=>{
+  districtSelect.replaceChildren();
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="জেলা নির্বাচন করুন";districtSelect.appendChild(placeholder);
+  (districtsByDivision[divisionSelect.value]||[]).forEach(district=>{
+    const option=document.createElement("option");option.value=district;option.textContent=district;districtSelect.appendChild(option);
+  });
+  districtSelect.disabled=!divisionSelect.value;
+});
+document.getElementById("serviceForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const selected=[...document.querySelectorAll('input[name="srv"]:checked')].map(item=>item.value);
+  if(!selected.length){alert("অনুগ্রহ করে অন্তত একটি সেবা নির্বাচন করুন।");return;}
+  const value=id=>document.getElementById(id).value.trim();
+  const message=[
+    "মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা — নতুন আবেদন",
+    "",
+    "নাম: "+value("custName"),
+    "মোবাইল: "+value("custPhone"),
+    "ঠিকানা: "+value("mouza")+", "+value("upazila")+", "+value("district")+", "+value("division"),
+    "তল্লাশির নাম: "+value("searchName"),
+    "প্রয়োজনীয় সেবা: "+selected.join(", "),
+    "খতিয়ান/দাগ/দলিল নম্বর: "+(value("details")||"জানা নেই"),
+    "অতিরিক্ত বিবরণ: "+(value("notes")||"নেই")
+  ].join("\n");
+  const whatsappUrl="https://wa.me/8801911860401?text="+encodeURIComponent(message);
+  window.open(whatsappUrl,"_blank","noopener,noreferrer");
+});
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+  const shareData={title:document.title,text:"মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা — খতিয়ান, মৌজা ম্যাপ ও ডিজিটাল সার্ভে।",url:location.href};
+  try{
+    if(navigator.share){await navigator.share(shareData);}
+    else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);alert("ওয়েবসাইটের লিংক কপি হয়েছে।");}
+    else{prompt("ওয়েবসাইটের লিংক কপি করুন:",location.href);}
+  }catch(error){if(error.name!=="AbortError")alert("শেয়ার করা সম্ভব হয়নি।");}
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+let installPrompt=null;
+const installButton=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();installPrompt=event;installButton.hidden=false;
+});
+installButton.addEventListener("click",async()=>{
+  if(!installPrompt){alert("এই ব্রাউজারে ইনস্টল অপশন এখন পাওয়া যাচ্ছে না।");return;}
+  installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;
+});
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
