@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f3f7f4;color:#18352a}
+header{background:linear-gradient(120deg,#075e35,#138653);color:white;padding:22px 18px}
+header h1{font-size:21px;margin:0 0 5px}header p{margin:0;opacity:.9}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.card{background:#fff;border:1px solid #e1ebe4;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 20px #153b2510}
+h2{font-size:19px;margin:0 0 14px}.muted{color:#62756a;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:14px;margin:9px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9cf;border-radius:9px;font:inherit;background:#fff}textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#087443;color:#fff;font:inherit;cursor:pointer;margin:8px 5px 0 0}button.secondary{background:#e8f1eb;color:#145b39}button.danger{background:#a52c2c}.hidden{display:none}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e7f4eb;color:#14643c;font-size:12px}
+.item{padding:12px;border:1px solid #e4ece6;border-radius:10px;margin:8px 0}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#status{margin-top:10px;font-size:14px;color:#9b3d18}.ok{color:#087443!important}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+small{color:#65766b}footer{text-align:center;padding:25px;color:#6b7c70;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</h1><p>কাজ আপনার, দায়িত্ব আমাদের। · অফিসিয়াল গ্রাহক সেবা ডেস্ক</p></header>
+<main>
+<section id="login" class="card">
+<h2>নিরাপদ লগইন</h2><p class="muted">অ্যাডমিন বা অনুমোদিত কর্মচারীর ইমেইল ও পাসওয়ার্ড ব্যবহার করুন। নতুন অ্যাকাউন্ট এখানে খোলা যাবে না।</p>
+<div class="grid"><div><label>ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="আপনার ইমেইল"></div><div><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"></div></div>
+<button id="loginBtn">লগইন করুন</button><div id="status"></div>
+</section>
+<section id="app" class="hidden">
+<div class="card topline"><div><h2 id="welcome">ড্যাশবোর্ড</h2><span id="role" class="pill"></span></div><button class="secondary" id="logoutBtn">লগআউট</button></div>
+<div class="card"><div class="tabs"><button class="secondary" data-tab="customer">গ্রাহক নিবন্ধন</button><button class="secondary" data-tab="application">আবেদন যোগ করুন</button><button class="secondary" data-tab="records">রেকর্ড দেখুন</button></div>
+<div id="customer" class="panel">
+<h2>নতুন গ্রাহক</h2><div class="grid">
+<div><label>গ্রাহকের নাম *</label><input id="cname"></div><div><label>মোবাইল *</label><input id="cmobile" inputmode="tel"></div>
+<div><label>গ্রাম / ঠিকানা</label><input id="caddress"></div><div><label>ইউনিয়ন</label><input id="cunion" value="নাজিরগঞ্জ"></div>
+</div><button id="saveCustomer">গ্রাহক সংরক্ষণ</button>
+</div>
+<div id="application" class="panel hidden">
+<h2>নতুন আবেদন / সেবা</h2><div class="grid">
+<div><label>গ্রাহকের নাম *</label><input id="aname"></div><div><label>মোবাইল</label><input id="amobile"></div>
+<div><label>সেবার ধরন</label><select id="atype"><option>ভূমি জরিপ ও সীমানা নির্ধারণ</option><option>খতিয়ান / মৌজা ম্যাপ</option><option>পূর্বপুরুষের জমি অনুসন্ধান</option><option>পুরোনো দলিল অনুসন্ধান</option><option>নামজারি / ভূমি সেবা</option><option>ইউনিয়ন পরিষদ সনদ</option><option>সরকারি ভাতা আবেদন</option><option>জন্ম-মৃত্যু নিবন্ধন</option><option>চাকরি / ভর্তি / উপবৃত্তি</option><option>অন্যান্য অনলাইন সেবা</option></select></div>
+<div><label>আবেদনের অবস্থা</label><select id="astatus"><option>নতুন</option><option>কাগজপত্র অপেক্ষমাণ</option><option>প্রক্রিয়াধীন</option><option>সরকারি পোর্টালে জমা</option><option>সম্পন্ন</option><option>স্থগিত</option></select></div>
+<div><label>সরকারি আবেদন / ট্র্যাকিং নম্বর</label><input id="atrack"></div><div><label>পরবর্তী যোগাযোগের তারিখ</label><input id="anext" type="date"></div>
+</div><label>নোট</label><textarea id="anote" placeholder="প্রয়োজনীয় কাগজপত্র, কাজের বিবরণ ইত্যাদি"></textarea><button id="saveApplication">আবেদন সংরক্ষণ</button>
+</div>
+<div id="records" class="panel hidden"><h2>সাম্প্রতিক রেকর্ড</h2><div class="grid"><div><h3>গ্রাহক</h3><div id="customerList"></div></div><div><h3>আবেদন</h3><div id="applicationList"></div></div></div></div>
+</div>
+<div id="adminOnly" class="card hidden"><h2>অ্যাডমিন নির্দেশনা</h2><p>নতুন কর্মচারীর অ্যাকাউন্ট Firebase Authentication থেকে তৈরি করুন। এরপর Firestore-এর <b>users</b> collection-এ তার UID নামে document তৈরি করে <b>role: "employee"</b> দিন। পরিচালক অ্যাকাউন্টে <b>role: "admin"</b> থাকবে। কর্মচারী নিজে নিজের role পরিবর্তন করতে পারবে না।</p></div>
+</section>
+</main><footer>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা · শিকদার কর্পোরেশনের সহযোগী প্রতিষ্ঠান</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey:"AIzaSyAK6kv44x_ALX9ABd-gcyeh9eK6925lrAk",
+ authDomain:"mahnoor-digital-survey-373e4.firebaseapp.com",
+ projectId:"mahnoor-digital-survey-373e4",
+ storageBucket:"mahnoor-digital-survey-373e4.firebasestorage.app",
+ messagingSenderId:"285765663574",
+ appId:"1:285765663574:web:87f26c75b93079f4f1f4f7",
+ measurementId:"G-428YWJN80K"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id); let currentUser=null, currentRole=null;
+function msg(t,ok=false){$("status").textContent=t;$("status").className=ok?"ok":""}
+$("loginBtn").onclick=async()=>{try{msg("লগইন হচ্ছে...");await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);msg("");}catch(e){msg("লগইন হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।");}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(!snap.exists()||!["admin","employee"].includes(snap.data().role)){await signOut(auth);msg("এই অ্যাকাউন্টের অনুমতি এখনো দেওয়া হয়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।");return;}
+  currentRole=snap.data().role;$("login").classList.add("hidden");$("app").classList.remove("hidden");
+  $("welcome").textContent="স্বাগতম, "+(snap.data().name||user.email);$("role").textContent=currentRole==="admin"?"প্রধান অ্যাডমিন":"অনুমোদিত কর্মচারী";
+  $("adminOnly").classList.toggle("hidden",currentRole!=="admin");await loadRecords();
+ }catch(e){await signOut(auth);msg("অনুমতি যাচাই করা যায়নি। Firestore Rules পরীক্ষা করুন।");}
+});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");});
+$("saveCustomer").onclick=async()=>{try{if(!$("cname").value.trim()||!$("cmobile").value.trim())return alert("নাম ও মোবাইল লিখুন");await addDoc(collection(db,"customers"),{name:$("cname").value.trim(),mobile:$("cmobile").value.trim(),address:$("caddress").value.trim(),union:$("cunion").value.trim(),createdBy:currentUser.uid,createdAt:serverTimestamp()});alert("গ্রাহক সংরক্ষণ হয়েছে");["cname","cmobile","caddress"].forEach(x=>$(x).value="");await loadRecords();}catch(e){alert("সংরক্ষণ হয়নি। Firestore Rules ও সংযোগ পরীক্ষা করুন।");}};
+$("saveApplication").onclick=async()=>{try{if(!$("aname").value.trim())return alert("গ্রাহকের নাম লিখুন");await addDoc(collection(db,"applications"),{name:$("aname").value.trim(),mobile:$("amobile").value.trim(),type:$("atype").value,status:$("astatus").value,tracking:$("atrack").value.trim(),nextContact:$("anext").value,note:$("anote").value.trim(),createdBy:currentUser.uid,createdAt:serverTimestamp()});alert("আবেদন সংরক্ষণ হয়েছে");["aname","amobile","atrack","anext","anote"].forEach(x=>$(x).value="");await loadRecords();}catch(e){alert("সংরক্ষণ হয়নি। Firestore Rules ও সংযোগ পরীক্ষা করুন।");}};
+async function loadRecords(){
+ const c=await getDocs(query(collection(db,"customers"),orderBy("createdAt","desc"),limit(30)));
+ $("customerList").innerHTML="";c.forEach(d=>{let x=d.data(),el=document.createElement("div");el.className="item";el.textContent=x.name+" · "+x.mobile+" · "+(x.union||"");$("customerList").append(el);});
+ const a=await getDocs(query(collection(db,"applications"),orderBy("createdAt","desc"),limit(30)));
+ $("applicationList").innerHTML="";a.forEach(d=>{let x=d.data(),el=document.createElement("div");el.className="item";el.textContent=x.name+" · "+x.type+" · "+x.status+ (x.tracking?" · "+x.tracking:"");$("applicationList").append(el);});
+}
+</script>
+</body></html>
