@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#075e35">
+<title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--green:#075e35;--deep:#043d25;--mint:#eaf5ee;--gold:#e8b94f;--ink:#142d22;--muted:#5c7066;--bg:#f2f6f3;--line:#dce7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",sans-serif;line-height:1.5;padding-bottom:78px}a{color:inherit;text-decoration:none}
+.app-nav{position:sticky;top:0;z-index:50;background:var(--deep);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.nav-left{display:flex;align-items:center;gap:10px}.menu-btn{background:#ffffff18;border:1px solid #ffffff30;color:#fff;width:36px;height:36px;border-radius:9px;font-size:18px;cursor:pointer}
+.brand-icon{background:var(--gold);color:var(--deep);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800}.brand-title{font-weight:700;font-size:14px}.brand-sub{font-size:11px;color:#bde3ce;display:block}
+.dl-top{background:var(--gold);color:var(--deep);border:0;border-radius:8px;padding:6px 10px;font:700 12px inherit;cursor:pointer}
+.ticker-bar{background:#fff;border-bottom:1px solid var(--line);display:flex;overflow:hidden;font-size:13px}.ticker-tag{background:#d97706;color:#fff;font-weight:700;padding:5px 10px;white-space:nowrap}
+.ticker-text{white-space:nowrap;padding:5px 10px;color:var(--deep);font-weight:600;animation:mq 20s linear infinite}@keyframes mq{0%{transform:translateX(30%)}100%{transform:translateX(-100%)}}
+.wrap{width:min(1000px,100% - 20px);margin:12px auto}.view{display:none}.view.active{display:block}
+.hero-card{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;border-radius:18px;padding:20px 15px;text-align:center}
+.hero-card h1{margin:4px 0;font-size:22px}.hero-slogan{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;padding:3px 12px;border-radius:7px;font-size:13px;margin:6px 0}
+.hero-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:10px;padding:10px 14px;font:700 13px inherit;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--deep)}.btn-glass{background:#ffffff22;border:1px solid #ffffff55;color:#fff}.btn-green{background:var(--green);color:#fff}.btn-mint{background:var(--mint);color:var(--green);border:1px solid #c5dfd0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 5px;text-align:center}.stat-box b{display:block;color:var(--green);font-size:17px}.stat-box span{font-size:11px;color:var(--muted)}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.action-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer}.action-tile strong{display:block;font-size:13px;color:var(--deep)}.action-tile span{font-size:11px;color:var(--muted)}
+.fee-box{background:var(--deep);color:#fff;border-radius:16px;padding:15px;margin:12px 0}.fee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.fee-item{background:#ffffff14;border-radius:10px;padding:10px 5px;text-align:center}.fee-item.total{background:var(--gold);color:var(--deep)}.fee-item b{display:block;font-size:16px}.fee-item span{font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 4px;color:var(--deep)}input,select,textarea{width:100%;border:1px solid #c5d6cc;border-radius:10px;padding:10px;font:inherit;font-size:14px}
+.div-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pill{border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:999px;font:600 12px inherit;cursor:pointer}.pill.active{background:var(--green);color:#fff}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}
+.check-item{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:7px;font-size:13px}.check-item input{width:18px;height:18px;accent-color:var(--green)}
+.result-box{background:var(--mint);border:1px solid #b8dec6;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.pay-card{background:#f8fbf9;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:5px 2px}
+.b-item{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:600;color:var(--muted);padding:4px 0;border-radius:8px;border:0;background:none;cursor:pointer}.b-item.active{background:var(--green);color:#fff}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none}.drawer.open{display:block}.drawer-box{width:250px;height:100%;background:#fff;padding:15px}.drawer-item{padding:10px;border-bottom:1px solid #eee;font-weight:600;font-size:14px;cursor:pointer}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:8px 16px;border-radius:99px;font-size:12px;z-index:200;display:none}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<header class="app-nav">
+  <div class="nav-left">
+    <button type="button" class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="switchView('home')">
+      <div class="brand-icon">🏛️</div>
+      <div><div class="brand-title">মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</div><span class="brand-sub">শিকদার কর্পোরেশনের সহযোগী প্রতিষ্ঠান</span></div>
+    </div>
+  </div>
+  <button type="button" class="dl-top" onclick="openWA('8801911860401','আসসালামু আলাইকুম, আমি ভূমি সেবা সম্পর্কে জানতে চাই।')">💬 যোগাযোগ</button>
+</header>
+
+<div class="ticker-bar"><div class="ticker-tag">⚡ আপডেট</div><div class="ticker-text">সকল সেবা হাতের মুঠোয় • কাজ আপনার, দায়িত্ব আমাদের • দেশ ও প্রবাস থেকে অনলাইনে খতিয়ান, ই-নামজারি, ফারায়েজ ও দলিল তল্লাশি সেবা সচল রয়েছে</div></div>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-box">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>মেনু</b><button type="button" onclick="toggleDrawer(false)" style="border:0;background:none;font-size:18px">✕</button></div>
+    <div class="drawer-item" onclick="navTo('home')">🏠 হোম ও ড্যাশবোর্ড</div>
+    <div class="drawer-item" onclick="navTo('pabna')">📍 পাবনা ও সুজানগর জোন</div>
+    <div class="drawer-item" onclick="navTo('districts')">🗺️ ৬৪ জেলার সাব-রেজিস্ট্রি</div>
+    <div class="drawer-item" onclick="navTo('apply')">📝 অনলাইন আবেদন</div>
+    <div class="drawer-item" onclick="navTo('checklist')">🛡️ ১০টি জমি যাচাই চেকলিস্ট</div>
+    <div class="drawer-item" onclick="navTo('calc')">🧮 জমি ও ফারায়েজ ক্যালকুলেটর</div>
+    <div class="drawer-item" onclick="navTo('portal')">💳 পেমেন্ট ও পোর্টাল</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="view-home" class="view active">
+    <div class="hero-card">
+      <h1>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</h1>
+      <div class="hero-slogan">সকল সেবা হাতের মুঠোয় • কাজ আপনার, দায়িত্ব আমাদের</div>
+      <p style="font-size:13px;margin:6px 0">দেশ ও প্রবাস থেকে ঘরে বসেই ডিজিটাল ভূমি জরিপ, খতিয়ান, ই-নামজারি ও দলিল তল্লাশি সেবা নিন।</p>
+      <div class="hero-btns">
+        <button type="button" class="btn btn-gold" onclick="switchView('apply')">📝 অনলাইনে আবেদন</button>
+        <button type="button" class="btn btn-glass" onclick="switchView('pabna')">📍 পাবনা ও সুজানগর</button>
+        <button type="button" class="btn btn-glass" onclick="switchView('districts')">🗺️ ৬৪ জেলার সেবা</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><b>৬৪ জেলা</b><span>সাব-রেজিস্ট্রি সেবা</span></div>
+      <div class="stat-box"><b>১০০+</b><span>ডিজিটাল নাগরিক সেবা</span></div>
+      <div class="stat-box"><b>দেশ ও প্রবাস</b><span>অনলাইন ও মাঠ জরিপ</span></div>
+    </div>
+    <div class="action-grid">
+      <div class="action-tile" onclick="switchView('apply')"><div>📄</div><strong>ই-নামজারি আবেদন</strong><span>অনলাইন প্রসেসিং</span></div>
+      <div class="action-tile" onclick="switchView('pabna')"><div>📍</div><strong>পাবনা ও সুজানগর</strong><span>ইউনিয়ন ও মৌজা সেবা</span></div>
+      <div class="action-tile" onclick="switchView('districts')"><div>🏛️</div><strong>৬৪ জেলার দলিল</strong><span>সাব-রেজিস্ট্রি সেবা</span></div>
+      <div class="action-tile" onclick="switchView('checklist')"><div>✅</div><strong>১০ দফা যাচাই</strong><span>জমি ক্রয় চেকলিস্ট</span></div>
+      <div class="action-tile" onclick="switchView('calc')"><div>🧮</div><strong>ফারায়েজ ও মাপ</strong><span>ডিজিটাল ক্যালকুলেটর</span></div>
+      <div class="action-tile" onclick="switchView('portal')"><div>💳</div><strong>পেমেন্ট ও পোর্টাল</strong><span>বিকাশ ও নগদ</span></div>
+    </div>
+    <div class="fee-box">
+      <b style="color:var(--gold)">💳 স্বচ্ছ ই-নামজারি ফি কাঠামো</b>
+      <div class="fee-grid">
+        <div class="fee-item"><b>৳ ১,১৭০</b><span>সরকারি ও DCR ফি</span></div>
+        <div class="fee-item"><b>৳ ৯৮০</b><span>সার্ভিস চার্জ</span></div>
+        <div class="fee-item total"><b>৳ ২,১৫০</b><span>সর্বমোট ফি</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <input id="srvSearch" type="search" placeholder="🔎 সেবার নাম লিখুন (যেমন: নামজারি, ম্যাপ, দলিল)..." oninput="renderServices()">
+    </div>
+    <div id="srvGrid" class="grid-auto"></div>
+    <div class="panel" style="margin-top:12px;border-top:3px solid var(--gold)">
+      <h3 style="margin:0 0 6px;color:var(--deep)">📍 অফিস ও পরিচালনা পর্ষদ</h3>
+      <p style="margin:3px 0;font-size:13px"><b>ঠিকানা:</b> সাকলায়েন শপিং কমপ্লেক্স, নাজিরগঞ্জ, সুজানগর, পাবনা।</p>
+      <p style="margin:3px 0;font-size:13px"><b>হেল্পলাইন:</b> 01611734328 | <b>মাঠ জরিপ:</b> শুক্রবার ও শনিবার</p>
+      <div class="grid-auto" style="margin:10px 0">
+        <div style="background:var(--mint);padding:10px;border-radius:10px;font-size:13px"><b>সার্ভেয়ার আকতার হোসেন সিকদার</b><br>পরিচালক • 01704078672</div>
+        <div style="background:var(--mint);padding:10px;border-radius:10px;font-size:13px"><b>সার্ভেয়ার সোহেল শিকদার</b><br>সরকারি সার্টিফাইড সার্ভেয়ার (রেজি: ১৬০৭১৯) • 01911860401</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        <a class="btn btn-green" href="tel:01611734328">📞 কল করুন</a>
+        <button type="button" class="btn btn-mint" onclick="openWA('8801911860401','আসসালামু আলাইকুম সার্ভেয়ার সোহেল শিকদার, আমি ভূমি সেবা নিতে চাই।')">💬 সোহেল শিকদার</button>
+        <button type="button" class="btn btn-mint" onclick="openWA('8801704078672','আসসালামু আলাইকুম সার্ভেয়ার আকতার হোসেন সিকদার, আমি ভূমি সেবা নিতে চাই।')">💬 আকতার সিকদার</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-pabna" class="view">
+    <div class="panel">
+      <h3 style="margin:0 0 8px;color:var(--green)">সুজানগর পৌরসভা ও ১০টি ইউনিয়ন</h3>
+      <div class="div-pills" id="sujanagarList"></div>
+      <h3 style="margin:12px 0 8px;color:var(--green)">পাবনা জেলার উপজেলাসমূহ</h3>
+      <div class="div-pills" id="pabnaUpazilas"></div>
+      <div id="pabnaBox" class="result-box" style="display:none"></div>
+    </div>
+  </section>
+
+  <section id="view-districts" class="view">
+    <div class="panel">
+      <h3 style="margin:0 0 8px;color:var(--deep)">৮ বিভাগ ও ৬৪ জেলার সাব-রেজিস্ট্রি সেবা</h3>
+      <div class="div-pills" id="divPills"></div>
+      <div id="distGrid" class="grid-auto"></div>
+    </div>
+  </section>
+
+  <section id="view-apply" class="view">
+    <div class="panel">
+      <h3 style="margin:0 0 8px;color:var(--deep)">📝 অনলাইন সেবা আবেদন ফরম</h3>
+      <label>আপনার নাম *</label><input id="appName" placeholder="পূর্ণ নাম লিখুন">
+      <label>মোবাইল / হোয়াটসঅ্যাপ *</label><input id="appPhone" type="tel" placeholder="017XXXXXXXX">
+      <label>সেবার ধরন *</label>
+      <select id="appService">
+        <option>ই-নামজারি (Mutation)</option><option>খতিয়ান / পর্চা উত্তোলন</option>
+        <option>মৌজা ম্যাপ সংগ্রহ</option><option>দলিল তল্লাশি ও নকল</option>
+        <option>ডিজিটাল জমি জরিপ</option><option>ফারায়েজ হিসাব ও বণ্টননামা</option>
+      </select>
+      <label>জেলা ও উপজেলা</label><input id="appLoc" placeholder="যেমন: সুজানগর, পাবনা">
+      <label>মৌজা, খতিয়ান ও দাগ নং</label><textarea id="appNote" rows="2" placeholder="বিস্তারিত তথ্য লিখুন..."></textarea>
+      <button type="button" class="btn btn-green" style="width:100%;margin-top:12px" onclick="submitApp()">📤 হোয়াটসঅ্যাপে আবেদন পাঠান</button>
+    </div>
+  </section>
+
+  <section id="view-checklist" class="view">
+    <div class="panel" style="background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center">
+      <b>নিরাপত্তা স্কোর</b><b style="color:var(--gold);font-size:20px" id="checkScore">০ / ১০</b>
+    </div>
+    <div id="checkList"></div>
+  </section>
+
+  <section id="view-calc" class="view">
+    <div class="panel">
+      <h3 style="margin:0 0 8px;color:var(--deep)">📐 জমির পরিমাপ ক্যালকুলেটর</h3>
+      <label>গড় দৈর্ঘ্য (ফুট)</label><input id="cLen" type="number" placeholder="100" oninput="calcLand()">
+      <label>গড় প্রস্থ (ফুট)</label><input id="cWid" type="number" placeholder="43.56" oninput="calcLand()">
+      <div id="landRes" class="result-box">দৈর্ঘ্য ও প্রস্থ দিন।</div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 8px;color:var(--deep)">⚖️ ফারায়েজ (সন্তানদের অংশ) ক্যালকুলেটর</h3>
+      <label>মোট জমি (শতাংশ)</label><input id="fLand" type="number" placeholder="60" oninput="calcFar()">
+      <label>ছেলে সংখ্যা</label><input id="fSon" type="number" value="1" oninput="calcFar()">
+      <label>মেয়ে সংখ্যা</label><input id="fDau" type="number" value="1" oninput="calcFar()">
+      <div id="farRes" class="result-box">জমি ও সন্তান সংখ্যা দিন।</div>
+    </div>
+  </section>
+
+  <section id="view-portal" class="view">
+    <div class="panel">
+      <h3 style="margin:0 0 10px;color:var(--deep)">💳 পেমেন্ট নম্বরসমূহ</h3>
+      <div class="pay-card"><div><b>বিকাশ (bKash)</b><br>01911860401</div><button type="button" class="btn btn-mint" onclick="copyTxt('01911860401')">কপি</button></div>
+      <div class="pay-card"><div><b>নগদ (Nagad)</b><br>01704078672</div><button type="button" class="btn btn-mint" onclick="copyTxt('01704078672')">কপি</button></div>
+      <div class="pay-card"><div><b>অফিস হেল্পলাইন</b><br>01611734328</div><a class="btn btn-green" href="tel:01611734328">কল</a></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="b-item active" data-v="home" onclick="switchView('home')">🏠<span>হোম</span></button>
+  <button type="button" class="b-item" data-v="pabna" onclick="switchView('pabna')">📍<span>সুজানগর</span></button>
+  <button type="button" class="b-item" data-v="districts" onclick="switchView('districts')">🗺️<span>৬৪ জেলা</span></button>
+  <button type="button" class="b-item" data-v="apply" onclick="switchView('apply')">📝<span>আবেদন</span></button>
+  <button type="button" class="b-item" data-v="calc" onclick="switchView('calc')">🧮<span>হিসাব</span></button>
+  <button type="button" class="b-item" data-v="portal" onclick="switchView('portal')">💳<span>পেমেন্ট</span></button>
+</nav>
+
+<script>
+const SRV=[
+  {t:"ই-নামজারি (Mutation)",i:["অনলাইনে নামজারি আবেদন","DCR ও খতিয়ান ডাউনলোড","খাজনা প্রদান"]},
+  {t:"সরেজমিন ডিজিটাল জরিপ",i:["Total Station ও GPS জরিপ","সীমানা নির্ধারণ","বণ্টননামা ও নকশা"]},
+  {t:"দলিল ও সাব-রেজিস্ট্রি",i:["সাফ কবলা ও হেবা মুসাবিদা","দলিল তল্লাশি ও নকল","মালিকানা চেইন যাচাই"]},
+  {t:"খতিয়ান ও মৌজা ম্যাপ",i:["CS, SA, RS, BS খতিয়ান","মৌজা ম্যাপ প্রিন্ট","প্রবাসীদের হোম ডেলিভারি"]}
+];
+const UNIONS=["সুজানগর পৌরসভা","নাজিরগঞ্জ","সাতবাড়িয়া","মানিকহাট","হাটখালী","সাগরকান্দি","রাণীনগর","আহম্মদপুর","দুলাই","তাঁতিবন্দ","ভয়না"];
+const UPAZILAS=["পাবনা সদর","সুজানগর","বেড়া","সাঁথিয়া","ঈশ্বরদী","আটঘরিয়া","চাটমোহর","ভাঙ্গুড়া","ফরিদপুর"];
+const DIVS={
+  "রাজশাহী":["পাবনা","রাজশাহী","বগুড়া","সিরাজগঞ্জ","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","জয়পুরহাট"],
+  "ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","টাঙ্গাইল","মানিকগঞ্জ","মুন্সীগঞ্জ","নরসিংদী","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর","কিশোরগঞ্জ"],
+  "চট্টগ্রাম":["চট্টগ্রাম","কুমিল্লা","নোয়াখালী","ফেনী","ব্রাহ্মণবাড়িয়া","চাঁদপুর","লক্ষ্মীপুর","কক্সবাজার","রাঙামাটি","খাগড়াছড়ি","বান্দরবান"],
+  "খুলনা":["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","কুষ্টিয়া","ঝিনাইদহ","মাগুরা","নড়াইল","চুয়াডাঙ্গা","মেহেরপুর"],
+  "রংপুর":["রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"],
+  "বরিশাল":["বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি"],
+  "সিলেট":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],
+  "ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]
+};
+const CHK=[
+  "সর্বশেষ জরিপের (RS/BS) খতিয়ান ঠিক আছে কি না দেখুন।",
+  "বিক্রেতার নামে নামজারি (Mutation) ও DCR কপি আছে কি না দেখুন।",
+  "সর্বশেষ বাংলা সনের খাজনার দাখিলা আছে কি না দেখুন।",
+  "মূল দলিল ও ভায়া দলিলের ধারাবাহিকতা যাচাই করুন।",
+  "সাব-রেজিস্ট্রি অফিসে তল্লাশি দিয়ে পূর্বে বিক্রি হয়েছে কি না দেখুন।",
+  "মৌজা ম্যাপের সাথে বাস্তবে জমির দাগ ও সীমানা মিলিয়ে নিন।",
+  "জমিটি খাস, অর্পিত বা ওয়াকফ সম্পত্তি কি না যাচাই করুন।",
+  "জমিতে কোনো মামলা বা নিষেধাজ্ঞা আছে কি না খোঁজ নিন।",
+  "ওয়ারিশ জমি হলে বণ্টননামা দলিল আছে কি না দেখুন।",
+  "সরেজমিনে ডিজিটাল সার্ভেয়ার দিয়ে জমি মেপে দখল বুঝে নিন।"
+];
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o)}
+function navTo(v){toggleDrawer(false);switchView(v)}
+function switchView(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.b-item').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+function openWA(p,t){window.open('https://wa.me')}
+function copyTxt(t){navigator.clipboard?.writeText(t);toast('কপি হয়েছে: '+t)}
+
+function renderServices(){
+  const q=(document.getElementById('srvSearch').value||'').toLowerCase();
+  document.getElementById('srvGrid').innerHTML=SRV.filter(s=>!q||s.t.toLowerCase().includes(q)||s.i.some(x=>x.toLowerCase().includes(q)))
+    .map(s=>`<div class="card"><b style="color:var(--deep)">${s.t}</b><ul style="margin:6px 0 0;padding-left:16px;font-size:13px">${s.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+function selPabna(n){
+  const b=document.getElementById('pabnaBox');b.style.display='block';
+  b.innerHTML=`<b>নির্বাচিত: ${n}, পাবনা</b><br><button type="button" class="btn btn-green" style="margin-top:8px" onclick="openWA('8801911860401','আসসালামু আলাইকুম, আমি ${n}, পাবনা এলাকায় ভূমি সেবা নিতে চাই।')">💬 হোয়াটসঅ্যাপে বুকিং</button>`;
+}
+function showDiv(d){
+  document.querySelectorAll('#divPills .pill').forEach(p=>p.classList.toggle('active',p.textContent===d));
+  document.getElementById('distGrid').innerHTML=DIVS[d].map(x=>`<div class="card"><b>${x} জেলা</b><p style="font-size:12px;color:var(--muted);margin:4px 0 8px">দলিল তল্লাশি ও ই-নামজারি সেবা</p><button type="button" class="btn btn-mint" style="width:100%" onclick="openWA('8801911860401','আসসালামু আলাইকুম, আমি ${x} জেলার ভূমি সেবা নিতে চাই।')">সেবা নিন</button></div>`).join('');
+}
+function submitApp(){
+  const n=document.getElementById('appName').value.trim(),p=document.getElementById('appPhone').value.trim();
+  if(!n||!p)return toast('নাম ও মোবাইল নম্বর দিন');
+  openWA('8801911860401',`আবেদন:\nনাম: ${n}\nমোবাইল: ${p}\nসেবা: ${document.getElementById('appService').value}\nএলাকা: ${document.getElementById('appLoc').value}\nবিবরণ: ${document.getElementById('appNote').value}`);
+}
+function updScore(){
+  const c=document.querySelectorAll('#checkList input:checked').length;
+  const bn=['০','১','২','৩','৪','৫','৬','৭','৮','৯','১০'];
+  document.getElementById('checkScore').textContent=bn[c]+' / ১০';
+}
+function calcLand(){
+  const l=+document.getElementById('cLen').value||0,w=+document.getElementById('cWid').value||0;
+  if(l<=0||w<=0)return;
+  const dec=(l*w)/435.6;
+  document.getElementById('landRes').innerHTML=`<b>ক্ষেত্রফল:</b> ${(l*w).toFixed(1)} বর্গফুট<br><b>শতাংশ:</b> ${dec.toFixed(3)} শতাংশ | <b>কাঠা:</b> ${(dec/1.65).toFixed(3)} কাঠা`;
+}
+function calcFar(){
+  const land=+document.getElementById('fLand').value||0,s=+document.getElementById('fSon').value||0,d=+document.getElementById('fDau').value||0;
+  if(land<=0||(s+d)===0)return;
+  const p=land/((s*2)+d);
+  document.getElementById('farRes').innerHTML=`<b>প্রতি ছেলে:</b> ${s?(p*2).toFixed(3)+' শতাংশ':'নেই'} | <b>প্রতি মেয়ে:</b> ${d?p.toFixed(3)+' শতাংশ':'নেই'}`;
+}
+
+renderServices();
+document.getElementById('sujanagarList').innerHTML=UNIONS.map(u=>`<button type="button" class="pill" onclick="selPabna('${u} ইউনিয়ন')">${u}</button>`).join('');
+document.getElementById('pabnaUpazilas').innerHTML=UPAZILAS.map(u=>`<button type="button" class="pill" onclick="selPabna('${u} উপজেলা')">${u}</button>`).join('');
+document.getElementById('divPills').innerHTML=Object.keys(DIVS).map(d=>`<button type="button" class="pill" onclick="showDiv('${d}')">${d}</button>`).join('');
+showDiv('রাজশাহী');
+document.getElementById('checkList').innerHTML=CHK.map((t,i)=>`<label class="check-item"><input type="checkbox" onchange="updScore()"><span><b>${i+1}.</b> ${t}</span></label>`).join('');
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));}
+</script>
+</body>
+</html>
