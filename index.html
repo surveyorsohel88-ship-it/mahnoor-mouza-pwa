@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা | সিকদার কর্পোরেশন</title>
+    <style>
+        :root { --primary: #065f46; --primary-dark: #064e3b; --accent: #d97706; --bg: #f0fdf4; --white: #ffffff; --text: #1f2937; --muted: #6b7280; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 75px; }
+        .app-header { background: var(--primary-dark); color: var(--white); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+        .brand-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #fff; padding: 2px; }
+        .brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+        .brand-sub { font-size: 11px; color: #fde047; }
+        .top-actions { display: flex; gap: 6px; }
+        .top-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .ticker-bar { background: #b45309; color: #fff; display: flex; align-items: center; font-size: 13px; overflow: hidden; }
+        .ticker-label { background: #78350f; padding: 6px 12px; font-weight: 700; white-space: nowrap; }
+        .ticker-text { padding: 6px 10px; white-space: nowrap; animation: scrollText 20s linear infinite; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, #047857 100%); color: #fff; text-align: center; padding: 25px 15px 35px; border-radius: 0 0 24px 24px; }
+        .hero-logo { width: 95px; height: 95px; border-radius: 50%; object-fit: cover; background: #fff; padding: 4px; margin: 0 auto 10px; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+        .hero h1 { font-size: 1.55rem; margin-bottom: 6px; }
+        .slogan { background: rgba(0,0,0,0.25); display: inline-block; padding: 6px 15px; border-radius: 20px; font-size: 13.5px; color: #fde047; font-weight: 700; margin-bottom: 8px; }
+        .slogan-desc { font-size: 13px; color: #ecfdf5; max-width: 650px; margin: 0 auto 14px; }
+        .leader-card { background: rgba(255,255,255,0.14); padding: 12px; border-radius: 12px; max-width: 650px; margin: 0 auto 12px; border: 1px solid rgba(255,255,255,0.25); }
+        .l-main { font-size: 15px; font-weight: 700; color: #fde047; margin-bottom: 3px; }
+        .l-sub { font-size: 14px; font-weight: 600; color: #ffffff; }
+        .hero-addr { font-size: 12.5px; color: #e5e7eb; margin-bottom: 14px; }
+        .hero-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .btn { padding: 9px 16px; border-radius: 25px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-wa { background: #25D366; color: #fff; }
+        .btn-call { background: #f59e0b; color: #fff; }
+        .container { max-width: 900px; margin: 18px auto; padding: 0 14px; }
+        .sec-view { display: none; }
+        .sec-view.active { display: block; }
+        .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #d1fae5; }
+        .card-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 15px; }
+        .hl-box { background: #ecfdf5; border: 1px solid #6ee7b7; padding: 12px; border-radius: 12px; cursor: pointer; }
+        .hl-box h4 { color: var(--primary-dark); font-size: 14.5px; margin-bottom: 4px; }
+        .hl-box p { font-size: 12.5px; color: var(--text); }
+        .search-input { width: 100%; padding: 11px 15px; border: 2px solid #a7f3d0; border-radius: 25px; font-size: 14px; outline: none; margin-bottom: 12px; }
+        .cat-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+        .cat-pill { background: #fff; border: 1px solid #10b981; color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .cat-pill.active { background: var(--primary); color: #fff; }
+        .srv-item { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 4px solid var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .srv-num { background: #d1fae5; color: var(--primary-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+        .srv-name { font-size: 14.5px; font-weight: 700; margin-top: 3px; }
+        .srv-apply { background: var(--primary); color: #fff; padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; background: #f9fafb; border-radius: 8px; margin-bottom: 8px; font-size: 13.5px; cursor: pointer; }
+        .chk-item input { margin-top: 4px; transform: scale(1.2); accent-color: var(--primary); }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+        .float-wa { position: fixed; bottom: 75px; right: 15px; background: var(--primary-dark); color: #fff; padding: 10px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 6px; z-index: 99; border: 2px solid #25D366; }
+        .dot-live { width: 9px; height: 9px; background: #25D366; border-radius: 50%; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; display: flex; justify-content: space-around; padding: 8px 4px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100; border-top: 1px solid #e5e7eb; }
+        .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 4px 10px; border-radius: 10px; }
+        .nav-btn.active { background: var(--primary); color: #fff; }
+        .nav-icon { font-size: 18px; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <div class="app-header">
+        <div class="brand-wrap">
+            <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+            <div>
+                <div class="brand-title">মাহনুর ডিজিটাল সার্ভে</div>
+                <div class="brand-sub">সিকদার কর্পোরেশন</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button type="button" class="top-btn" onclick="switchTab('applyTab', null)">📝 আবেদন</button>
+            <button type="button" class="top-btn" onclick="openAdmin()">🔐 অ্যাডমিন</button>
+        </div>
+    </div>
+
+    <div class="ticker-bar">
+        <div class="ticker-label">⚡ আপডেট</div>
+        <div class="ticker-text">সকল সেবা হাতের মুঠোয় — কাজ আপনার, দায়িত্ব আমাদের। দেশের যেকোনো জায়গা ও প্রবাস থেকে বাবা-দাদার নামে জমি তল্লাশি, খতিয়ান, দলিল ও ডিজিটাল সার্ভে সেবা নিন (সার্ভার ২৪/৭ সক্রিয়)।</div>
+    </div>
+    <!-- TAB 1: HOME & 500+ SERVICES -->
+    <div id="homeTab" class="sec-view active">
+        <div class="hero">
+            <img src="logo.png" alt="মাহনুর ডিজিটাল সার্ভে লোগো" class="hero-logo" onerror="this.style.display='none'">
+            <h1>মাহনুর ডিজিটাল সার্ভে ও ভূমি সেবা</h1>
+            <div class="slogan">“সকল সেবা হাতের মুঠোয় — কাজ আপনার, দায়িত্ব আমাদের”</div>
+            <div class="slogan-desc">দেশের যেকোনো জায়গা থেকে এবং বাংলাদেশের প্রবাসীরা বিশ্বের যেকোনো দেশ থেকে ঘরে বসেই আমাদের ৫০০+ সেবা নিতে পারবেন।</div>
+            <div class="leader-card">
+                <div class="l-main">প্রধান উপদেষ্টা / সিনিয়র সার্ভেয়ার: সার্ভেয়ার আকতার হোসেন সিকদার</div>
+                <div class="l-sub">পরিচালক: সার্ভেয়ার সোহেল সিকদার (রেজিঃ ১৬০৭১৯)</div>
+            </div>
+            <div class="hero-addr">📍 সাকলাইন শপিং কমপ্লেক্স, নাজিরগঞ্জ স্কুল ও কলেজ গেট সংলগ্ন, সুজানগর, পাবনা।</div>
+            <div class="hero-btns">
+                <a href="https://wa.me" target="_blank" class="btn btn-wa">💬 WhatsApp সেবা</a>
+                <a href="tel:+8801611734328" class="btn btn-call">📞 +8801611734328</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="highlight-grid">
+                <div class="hl-box" onclick="quickFilter('ancestor')">
+                    <h4>🌳 বাবা-দাদার নামে জমি তল্লাশি</h4>
+                    <p>সিএস, এসএ ও আরএস রেকর্ড ঘেঁটে পূর্বপুরুষের হারানো বা অজানা সম্পত্তি খুঁজে বের করা। (ক্লিক করুন)</p>
+                </div>
+                <div class="hl-box" onclick="quickFilter('expatriate')">
+                    <h4>✈️ প্রবাসী বাংলাদেশি ভূমি সেবা</h4>
+                    <p>বিশ্বের যেকোনো দেশ থেকে জমির খাজনা, খতিয়ান, নামজারি ও সম্পত্তি সুরক্ষা সেবা। (ক্লিক করুন)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔍 আমাদের ৫০০+ সেবার তালিকা</div>
+                <input type="text" id="searchInput" class="search-input" onkeyup="filterServices()" placeholder="সেবার নাম বা সিরিয়াল লিখুন (যেমন: বাবা দাদার জমি, প্রবাসী, খতিয়ান, দলিল)...">
+                <div class="cat-scroll" id="catContainer">
+                    <button type="button" class="cat-pill active" data-cat="all" onclick="filterCat('all', this)">সকল সেবা (৫০০+)</button>
+                    <button type="button" class="cat-pill" data-cat="ancestor" onclick="filterCat('ancestor', this)">বাবা-দাদার নামে জমি তল্লাশি</button>
+                    <button type="button" class="cat-pill" data-cat="expatriate" onclick="filterCat('expatriate', this)">প্রবাসী সেবা</button>
+                    <button type="button" class="cat-pill" data-cat="survey" onclick="filterCat('survey', this)">ডিজিটাল সার্ভে ও ম্যাপ</button>
+                    <button type="button" class="cat-pill" data-cat="land" onclick="filterCat('land', this)">ভূমি অফিস ও নামজারি</button>
+                    <button type="button" class="cat-pill" data-cat="khatian" onclick="filterCat('khatian', this)">খতিয়ান ও পর্চা</button>
+                    <button type="button" class="cat-pill" data-cat="deed" onclick="filterCat('deed', this)">দলিল ও সাব-রেজিস্ট্রি</button>
+                    <button type="button" class="cat-pill" data-cat="online" onclick="filterCat('online', this)">এনআইডি ও অনলাইন</button>
+                </div>
+                <div id="serviceList"></div>
+                <button type="button" id="loadMoreBtn" onclick="loadMore()" style="width:100%; padding:10px; background:#d1fae5; color:#065f46; border:none; border-radius:10px; font-weight:700; margin-top:8px; cursor:pointer;">আরও সেবা দেখুন (+৩০ টি)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: ONLINE APPLICATION FORM -->
+    <div id="applyTab" class="sec-view">
+        <div class="container">
+            <div class="card">
+                <div class="card-title">📝 অনলাইন সেবার আবেদন ফর্ম</div>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">দেশ বা বিদেশ থেকে নিচের তথ্য পূরণ করে পাঠালে সরাসরি আমাদের অফিসিয়াল WhatsApp-এ আবেদন পৌঁছে যাবে।</p>
+                <div class="form-group">
+                    <label>আবেদনকারীর নাম *</label>
+                    <input type="text" id="appName" placeholder="আপনার পূর্ণ নাম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল / WhatsApp নম্বর (দেশ কোডসহ) *</label>
+                    <input type="tel" id="appPhone" placeholder="যেমন: +88017XXXXXXXX বা বিদেশের নম্বর">
+                </div>
+                <div class="form-group">
+                    <label>সেবার ধরন নির্বাচন করুন *</label>
+                    <select id="appService">
+                        <option>বাবা-দাদার নামে জমি তল্লাশি (পূর্বপুরুষের সম্পত্তি অনুসন্ধান)</option>
+                        <option>প্রবাসী বাংলাদেশি ভূমি ও কাগজপত্র সেবা</option>
+                        <option>ডিজিটাল জমি পরিমাপ ও সীমানা নির্ধারণ</option>
+                        <option>ই-নামজারি (Mutation) ও DCR আবেদন</option>
+                        <option>সিএস / এসএ / আরএস / বিএস খতিয়ান উত্তোলন</option>
+                        <option>দলিল তল্লাশি (Index Search) ও সার্টিফাইড নকল</option>
+                        <option>ডিজিটাল মৌজা ম্যাপ (নকশা)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>বাবা/দাদার নাম, জেলা, উপজেলা ও মৌজার তথ্য</label>
+                    <textarea id="appDetails" rows="3" placeholder="যেমন: দাদার নাম, পিতার নাম, জেলা, উপজেলা, মৌজা, খতিয়ান বা দাগ নং (যদি জানা থাকে)..."></textarea>
+                </div>
+                <button type="button" onclick="submitApplication()" class="btn btn-wa" style="width:100%; justify-content:center; padding:12px;">📤 WhatsApp-এ আবেদন জমা দিন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: LAND VERIFICATION CHECKLIST -->
+    <div id="verifyTab" class="sec-view">
+        <div class="container">
+            <div class="card">
+                <div class="card-title">🛡️ জমি ক্রয়ের পূর্বে ১০টি জরুরি যাচাই চেকলিস্ট</div>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">প্রতিটি কাগজ যাচাই করে টিক দিন এবং আপনার প্রস্তুতি স্কোর দেখুন:</p>
+                <div id="checklistBox"></div>
+                <div id="scoreBox" style="margin-top:12px; padding:12px; background:#ecfdf5; border-radius:10px; font-weight:700; color:#065f46; text-align:center;">প্রস্তুতি স্কোর: ০ / ১০</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: LAND AREA CALCULATOR -->
+    <div id="calcTab" class="sec-view">
+        <div class="container">
+            <div class="card">
+                <div class="card-title">🧮 ডিজিটাল ভূমি পরিমাপ ক্যালকুলেটর</div>
+                <div class="form-group">
+                    <label>জমির পরিমাণ লিখুন (বর্গফুট / Square Feet)</label>
+                    <input type="number" id="sqftInput" oninput="calcLand()" placeholder="যেমন: 4356">
+                </div>
+                <div style="background:#f9fafb; padding:14px; border-radius:10px; font-size:14px; line-height:1.9;">
+                    <div>✅ <strong>শতাংশ (Decimal):</strong> <span id="resDecimal">0</span> শতাংশ</div>
+                    <div>✅ <strong>কাঠা (Katha):</strong> <span id="resKatha">0</span> কাঠা</div>
+                    <div>✅ <strong>বিঘা (Bigha):</strong> <span id="resBigha">0</span> বিঘা</div>
+                    <div>✅ <strong>একর (Acre):</strong> <span id="resAcre">0</span> একর</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="https://wa.me" target="_blank" class="float-wa">
+        <span class="dot-live"></span> 💬 সাহায্য নিন
+    </a>
+
+    <div class="bottom-nav">
+        <button type="button" class="nav-btn active" onclick="switchTab('homeTab', this)">
+            <span class="nav-icon">🏠</span>হোম ও সেবা
+        </button>
+        <button type="button" class="nav-btn" onclick="switchTab('applyTab', this)">
+            <span class="nav-icon">📝</span>আবেদন
+        </button>
+        <button type="button" class="nav-btn" onclick="switchTab('verifyTab', this)">
+            <span class="nav-icon">🛡️</span>যাচাই
+        </button>
+        <button type="button" class="nav-btn" onclick="switchTab('calcTab', this)">
+            <span class="nav-icon">🧮</span>ক্যালকুলেটর
+        </button>
+        <a href="https://wa.me" target="_blank" class="nav-btn" style="text-decoration:none;">
+            <span class="nav-icon">💬</span>লাইভ চ্যাট
+        </a>
+    </div>
+
+    <script>
+        function toBn(n) { return n.toString().replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.sec-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        const baseList = [
+            { t: "বাবা-দাদার নামে জমি তল্লাশি (সিএস, এসএ ও আরএস রেকর্ড অনুসন্ধান)", c: "ancestor" },
+            { t: "প্রবাসী বাংলাদেশিদের জমির খাজনা, খতিয়ান ও নামজারি সেবা", c: "expatriate" },
+            { t: "পূর্বপুরুষের হারানো সম্পত্তি ও ওয়ারিশ হিস্যা যাচাই", c: "ancestor" },
+            { t: "প্রবাসীদের পাওয়ার অফ অ্যাটর্নি ও সম্পত্তি সুরক্ষা সেবা", c: "expatriate" },
+            { t: "ডিজিটাল মেশিন দ্বারা জমি পরিমাপ ও সীমানা নির্ধারণ", c: "survey" },
+            { t: "সিএস, এসএ, আরএস ও বিএস মৌজা ম্যাপ (নকশা)", c: "survey" },
+            { t: "ই-নামজারি (Mutation) ও DCR সংগ্রহ", c: "land" },
+            { t: "অনলাইন ভূমি উন্নয়ন কর (খাজনা) পরিশোধ", c: "land" },
+            { t: "সিএস, এসএ, আরএস ও বিএস খতিয়ান/পর্চা উত্তোলন", c: "khatian" },
+            { t: "দলিল তল্লাশি (Index Search) ও বায়া দলিল সংগ্রহ", c: "deed" },
+            { t: "দলিলের সার্টিফাইড কপি (নকল) ও দলিল লিখন", c: "deed" },
+            { t: "জাতীয় পরিচয়পত্র (NID), জন্ম নিবন্ধন ও পাসপোর্ট সেবা", c: "online" }
+        ];
+        const areas = ["সুজানগর", "নাজিরগঞ্জ", "পাবনা সদর", "সাঁথিয়া", "বেড়া", "আটঘরিয়া", "ঈশ্বরদী", "চাটমোহর", "ভাঙ্গুড়া", "ফরিদপুর", "সারাদেশ", "প্রবাসী অনলাইন", "জরুরি সেবা", "সাব-রেজিস্ট্রি", "ভূমি অফিস"];
+        
+        let services = JSON.parse(localStorage.getItem('mahnoor_500_v3')) || [];
+        if (services.length === 0) {
+            for (let i = 0; i < 500; i++) {
+                const b = baseList[i % baseList.length];
+                const a = areas[Math.floor(i / baseList.length) % areas.length];
+                services.push({ id: toBn(i + 1), title: i < 12 ? b.t : `${b.t} (${a})`, cat: b.c });
+            }
+            localStorage.setItem('mahnoor_500_v3', JSON.stringify(services));
+        }
+
+        let curCat = 'all', showLimit = 30, filtered = services;
+        function renderList() {
+            const box = document.getElementById('serviceList');
+            box.innerHTML = '';
+            filtered.slice(0, showLimit).forEach(s => {
+                const msg = encodeURIComponent(`আসসালামু আলাইকুম, আমি (${s.id} নং সেবা) "${s.title}" নিতে চাই।`);
+                box.innerHTML += `<div class="srv-item"><div><span class="srv-num">সেবা #${s.id}</span><div class="srv-name">${s.title}</div></div><a href="https://wa.me{msg}" target="_blank" class="srv-apply">আবেদন →</a></div>`;
+            });
+            document.getElementById('loadMoreBtn').style.display = showLimit < filtered.length ? 'block' : 'none';
+        }
+        function loadMore() { showLimit += 30; renderList(); }
+        function filterCat(c, btn) {
+            curCat = c; showLimit = 30;
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            filterServices();
+        }
+        function quickFilter(catName) {
+            const targetBtn = document.querySelector(`.cat-pill[data-cat="${catName}"]`);
+            filterCat(catName, targetBtn);
+            document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth' });
+        }
+        function filterServices() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            filtered = services.filter(s => (curCat === 'all' || s.cat === curCat) && (s.id.includes(q) || s.title.toLowerCase().includes(q)));
+            renderList();
+        }
+
+        function submitApplication() {
+            const name = document.getElementById('appName').value.trim();
+            const phone = document.getElementById('appPhone').value.trim();
+            const srv = document.getElementById('appService').value;
+            const det = document.getElementById('appDetails').value.trim();
+            if (!name || !phone) { alert('অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন।'); return; }
+            const text = encodeURIComponent(`*নতুন অনলাইন আবেদন*\nনাম: ${name}\nমোবাইল: ${phone}\nসেবা: ${srv}\nবিবরণ: ${det}`);
+            window.open(`https://wa.me{text}`, '_blank');
+        }
+
+        const checks = [
+            "সর্বশেষ বি.এস / বি.আর.এস খতিয়ান এবং হালনাগাদ নামজারি (Mutation) খতিয়ান যাচাই",
+            "সি.এস, এস.এ ও আর.এস খতিয়ানের ধারাবাহিক মালিকানা (ভায়া দলিলসমূহ) মিলিয়ে দেখা",
+            "সাব-রেজিস্ট্রি অফিস থেকে তল্লাশি (Search) ও নির্দায় সনদ (NEC) যাচাই",
+            "হালনাগাদ ভূমি উন্নয়ন কর (খাজনা) পরিশোধের দাখিলা যাচাই",
+            "মৌজা ম্যাপ (নকশা) অনুযায়ী জমির বাস্তব দখল ও চৌহদ্দি পরিমাপ",
+            "জমিটি খাস, অর্পিত (VP), পরিত্যক্ত বা ওয়াকফ সম্পত্তি কি না তা যাচাই",
+            "বিক্রেতার জাতীয় পরিচয়পত্র (NID) ও ওয়ারিশ সনদ যাচাই",
+            "জমির ওপর কোনো ব্যাংক মর্টগেজ বা দেওয়ানি মামলা আছে কি না তা দেখা",
+            "সরকারি অধিগ্রহণ (Acquisition) নোটিশভুক্ত জমি কি না তা যাচাই",
+            "যৌথ মালিকানার ক্ষেত্রে শরিকদের বণ্টননামা দলিল যাচাই"
+        ];
+        const chkBox = document.getElementById('checklistBox');
+        checks.forEach((c, i) => {
+            chkBox.innerHTML += `<label class="chk-item"><input type="checkbox" onchange="updateScore()"><span><strong>${toBn(i+1)}.</strong> ${c}</span></label>`;
+        });
+        function updateScore() {
+            const checked = document.querySelectorAll('#checklistBox input:checked').length;
+            document.getElementById('scoreBox').innerText = `প্রস্তুতি স্কোর: ${toBn(checked)} / ১০`;
+        }
+
+        function calcLand() {
+            const sqft = parseFloat(document.getElementById('sqftInput').value) || 0;
+            document.getElementById('resDecimal').innerText = (sqft / 435.6).toFixed(3);
+            document.getElementById('resKatha').innerText = (sqft / 720).toFixed(3);
+            document.getElementById('resBigha').innerText = (sqft / 14400).toFixed(4);
+            document.getElementById('resAcre').innerText = (sqft / 43560).toFixed(4);
+        }
+
+        function openAdmin() {
+            const pin = prompt("অ্যাডমিন পিন দিন (ডিফল্ট: 1234):");
+            if (pin === "1234") {
+                const newSrv = prompt("নতুন সেবার নাম লিখুন:");
+                if (newSrv && newSrv.trim()) {
+                    services.unshift({ id: toBn(services.length + 1), title: newSrv.trim(), cat: "ancestor" });
+                    localStorage.setItem('mahnoor_500_v3', JSON.stringify(services));
+                    filterServices();
+                    alert("✅ নতুন সেবা যুক্ত হয়েছে!");
+                }
+            } else if (pin !== null) { alert("❌ ভুল পিন!"); }
+        }
+
+        renderList();
+    </script>
+</body>
+</html>
